@@ -1,0 +1,67 @@
+/* When the Mountain Calls — a night-blue terminal look: the ASCII map is
+   the art, the panel is the decision. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #0b1017; color: #d7e0ea;
+  font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+#stage {
+  display: flex; gap: 14px; padding: 12px 14px; max-width: 1280px; margin: 0 auto;
+  align-items: flex-start;
+}
+#mapwrap { flex: 0 0 auto; }
+#map {
+  margin: 0; padding: 10px 12px; background: #0e1620;
+  border: 1px solid #2a3a4c; border-radius: 8px;
+  font-size: 15px; line-height: 1.18; letter-spacing: 1px;
+  cursor: pointer; user-select: none;
+}
+#map .player { font-weight: 700; text-shadow: 0 0 6px #fff; }
+#map .foe { font-weight: 700; }
+#map .stunned { opacity: 0.45; }
+#map .item { font-weight: 700; }
+#map .threat { background: rgba(255, 70, 60, 0.42); border-radius: 2px; }
+#map .threat-player { background: rgba(255, 70, 60, 0.55); }
+#buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; max-width: 640px; }
+#buttons button {
+  background: #16222f; color: #cfe0f0; border: 1px solid #2a3a4c;
+  border-radius: 6px; padding: 5px 9px; font: inherit; font-size: 12px; cursor: pointer;
+}
+#buttons button:hover { background: #1e3044; }
+#panel { flex: 1 1 auto; min-width: 330px; font-size: 13px; line-height: 1.45; }
+#panel h1 { font-size: 21px; margin: 2px 0 0; letter-spacing: 1.5px; color: #f2e7c9; }
+#panel .sub { color: #8fa3b8; margin-bottom: 8px; }
+.banner {
+  padding: 5px 9px; border-radius: 6px; margin-bottom: 9px; font-weight: 700;
+  background: #14301f; color: #a8e6b8; border: 1px solid #245c38;
+}
+.banner.storm { background: #3a1c14; color: #ffb59d; border-color: #6e3524; }
+.row { margin: 3px 0; }
+.label { color: #8fa3b8; display: inline-block; min-width: 86px; }
+.clue { color: #ffe9a8; }
+.bars { margin: 9px 0; font-size: 13px; }
+.bars .hp { color: #ff8a7a; } .bars .stam { color: #9fd8c9; } .bars .warm { color: #ffb347; }
+.encounter {
+  margin: 10px 0; padding: 8px 10px; background: #131e2b;
+  border: 1px solid #2a3a4c; border-left: 4px solid #ffb347; border-radius: 6px;
+}
+.enc-title { color: #ffb347; font-weight: 700; font-size: 12px; letter-spacing: 0.6px; margin-bottom: 4px; }
+.enc-line { margin: 2px 0; }
+.log { margin: 8px 0; color: #aebfd2; font-size: 12.5px; min-height: 66px; }
+.log-line { margin: 2px 0; }
+.controls { color: #8fa3b8; font-size: 12px; margin-top: 8px; }
+.legend { color: #6d8199; font-size: 11.5px; margin-top: 5px; }
+.credits { color: #5d7189; font-size: 11.5px; margin-top: 5px; font-style: italic; }
+.overlay {
+  position: fixed; inset: 0; background: rgba(5, 8, 12, 0.72);
+  display: flex; align-items: center; justify-content: center;
+}
+.overlay:empty { display: none; }
+.card {
+  max-width: 620px; padding: 26px 32px; background: #101a26;
+  border: 1px solid #35506e; border-radius: 12px; line-height: 1.55; font-size: 15px;
+}
+.card h2 { margin: 0 0 12px; letter-spacing: 2px; color: #f2e7c9; }
+.card .clue { color: #ffe9a8; }
+.card .press { color: #a8e6b8; font-weight: 700; margin-bottom: 0; }
+.outcome { background: #0b141f; border: 1px solid #2a3a4c; border-radius: 8px; padding: 10px 14px; }
