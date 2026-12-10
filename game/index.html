@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII Roguelike</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <section id="mapwrap">
+    <pre id="map" aria-label="ASCII map of the mountain pass"></pre>
+    <div id="buttons">
+      <button data-action="dodge">Q Dodge</button>
+      <button data-action="brace">E Brace</button>
+      <button data-action="shove">V Shove</button>
+      <button data-action="throw">F Throw stone</button>
+      <button data-action="bell">B Ring bell</button>
+      <button data-action="eat">1 Eat ration</button>
+      <button data-action="wait">. Wait</button>
+    </div>
+  </section>
+  <aside id="panel"></aside>
+</main>
+<div id="overlay"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
